@@ -20,7 +20,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y zsh
           chmod +x android/ondevice/build.sh
-          ./android/ondevice/build.sh /tmp/nxwork all
+          ./android/ondevice/build.sh /tmp/nxwork
           cd android/app
           chmod +x gradlew
           ./gradlew assembleRelease -PnxPackStage=/tmp/nxwork/stage
