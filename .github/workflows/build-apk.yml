@@ -20,7 +20,6 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y zsh
           chmod +x android/ondevice/build.sh
-          tail -n 45 android/ondevice/build.sh
           ./android/ondevice/build.sh /tmp/nxwork
           YAZ_C=$(find . -name "*nxyaz0*.c" | head -n 1)
           if [ -n "$YAZ_C" ]; then
@@ -33,9 +32,10 @@ jobs:
               -o /tmp/nxwork/stage/python/lib/python3.14/lib-dynload/_nxyaz0.cpython-314-aarch64-linux-android.so \
               "$YAZ_C"
           fi
+          rm -rf /tmp/nxwork/build /tmp/nxwork/src /tmp/nxwork/dl /tmp/nxwork/py
           cd android/app
           chmod +x gradlew
-          ./gradlew assembleRelease -PnxPackStage=/tmp/nxwork/stage
+          ./gradlew assembleDebug -PnxPackStage=/tmp/nxwork/stage --stacktrace
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
