@@ -16,14 +16,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Build Release APK
-        working-directory: android/app
+      - name: Build Android via build.sh
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease
+          chmod +x android/ondevice/build.sh
+          ./android/ondevice/build.sh
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: peanuts-native-custom-apk
-          path: android/app/build/outputs/apk/release/*.apk
+          path: "**/*.apk"
