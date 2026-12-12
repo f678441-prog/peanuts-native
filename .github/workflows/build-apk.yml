@@ -18,6 +18,7 @@ jobs:
 
       - name: Build Android via build.sh
         run: |
+          sudo apt-get update && sudo apt-get install -y zsh
           chmod +x android/ondevice/build.sh
           ./android/ondevice/build.sh
 
