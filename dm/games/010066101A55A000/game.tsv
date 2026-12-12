@@ -2,34 +2,34 @@
 # Unreal Engine 4 / 5, NVN
 
 # ---- Identity ----
-title_id	010066101A55A000
-program_id	010066101A55A000
+title_id  010066101A55A000
+program_id  010066101A55A000
 
 # ---- App ----
-name	Little Nightmares III
-ipa	LittleNightmaresIII.ipa
-app_category	public.app-category.games
+name  Little Nightmares III
+ipa  LittleNightmaresIII.ipa
+app_category  public.app-category.games
 
 # ---- Versions ----
-build	v0	1.0.0
-package	v0
-shader_versions	v0
+build  v0  1.0.0
+package  v0
+shader_versions  v0
 
 # ---- Files ----
-modules	main sdk
-zip_store	.pak:.ucas:.utoc:.bk2
+modules  main  sdk
+zip_store  .pak:.ucas:.utoc:.bk2
 
 # ---- Memory ----
-mem_reserve	0x100000000
-mem_alias	0x10000000
-mem_stack	0x10000000
-app_pool	0xCD500000
-sys_resource	0x0
-mem_used	0x6400000
+mem_reserve  0x100000000
+mem_alias  0x10000000
+mem_stack  0x10000000
+app_pool  0xCD500000
+sys_resource  0x0
+mem_used  0x6400000
 
-# ---- Graphics / Vulkan / Turnip ----
-depth_mode	zero
-present_interval	display
-fps_limit	30
-fps_modes	30,60
-recommend	driver.id=8	driver=18
+# ---- Graphics  / Vulkan  /  Turnip ----
+depth_mode  zero
+present_interval  display
+fps_limit  30
+fps_modes  30,60
+recommend  driver.id=8  driver=18
