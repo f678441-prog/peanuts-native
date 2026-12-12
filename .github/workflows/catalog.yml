@@ -35,7 +35,7 @@ jobs:
   update:
     name: Game catalog and issue forms
     # Only in the project's own repository: a fork's main has its own pace
-    if: github.repository == 'igawa6/peanuts-native'
+  #  if: github.repository == 'igawa6/peanuts-native'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
