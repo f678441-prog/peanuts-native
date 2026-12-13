@@ -7,6 +7,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android/sdk/system-images
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -15,6 +19,17 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+
+      - name: Cache Gradle and native build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/app/.cxx
+          key: gradle-cxx-${{ hashFiles('android/app/build.gradle', 'dm/games/010066101A55A000/game.tsv') }}
+          restore-keys: |
+            gradle-cxx-
 
       - name: Build Android via build.sh
         run: |
@@ -35,10 +50,11 @@ jobs:
           rm -rf /tmp/nxwork/build /tmp/nxwork/src /tmp/nxwork/dl /tmp/nxwork/py
           cd android/app
           chmod +x gradlew
-          ./gradlew assembleDebug -PnxPackStage=/tmp/nxwork/stage --stacktrace
+          ./gradlew assembleDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx8g -XX:MaxMetaspaceSize=1g" -PnxPackStage=/tmp/nxwork/stage
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: peanuts-native-custom-apk
           path: "**/build/outputs/apk/**/*.apk"
+          
