@@ -9,7 +9,8 @@ jobs:
     steps:
       - name: Free runner disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android/sdk/system-images
+          sudo rm -rf /opt/ghc /usr/local/share/boost /usr/local/lib/android/sdk/system-images
+
 
       - name: Checkout repository
         uses: actions/checkout@v4
